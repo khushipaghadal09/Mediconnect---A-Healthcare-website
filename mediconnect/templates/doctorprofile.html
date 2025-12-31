@@ -1,0 +1,192 @@
+{%extends 'base.html'%}
+
+
+{%block style%}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+{%endblock%}
+
+{%block appointment%}
+{%if role=='user'%}
+<a href="/appointment" class="transition-all hover:text-gray-600">Appointment</a>
+{%endif%}
+{%endblock%}
+
+{%block content%}
+
+<div class="max-w-4xl mx-auto text-black px-2">
+  <div class="bg-white p-4 rounded-xl">
+    <div class="flex">
+      <img src={{photourl}} class="rounded-full object-cover h-24 w-24" height="100px" alt="profile photo">
+      <div>
+        <div class="text-gray-800 ml-4 pt-2 font-extrabold text-xl">
+          Dr.{{ fullname }}
+        </div>
+        <div class="pl-4 font-extrabold text-gray-600 text-sm">@{{username}}</div>
+      </div>
+    </div>
+    <div class="flex gap-10 px-10 flex-wrap mt-3">
+      <div>
+        <div class="font-extrabold text-gray-700">About</div>
+        <div>{{info}}These is about section for Doctors as well as patients</div>
+      </div>
+      <div>
+        <div class="font-extrabold text-gray-700">Contact Info</div>
+        <div><strong>Phone number:</strong> {{phonenumber}}</div>
+        <div><strong>Email:</strong> {{email}}</div>
+      </div>
+    </div>
+  </div>
+  <div class="bg-white p-4 rounded-xl mt-6">
+    <div class="flex text-gray-800 font-extrabold text-xl mb-2">
+      Appointment Requests
+    </div>
+    <div id="appointmentcontainer"></div>
+
+
+
+
+
+  </div>
+  <div class="bg-white p-4 rounded-xl mt-6">
+    <div class="flex text-gray-800 font-extrabold text-xl mb-2">
+      Upcoming Appointment
+    </div>
+    <div id="ongoingappointmentcontainer"></div>
+
+  </div>
+
+  <div class="bg-white p-4 rounded-xl mt-6">
+    <div class="flex text-gray-800 font-extrabold text-xl mb-2">
+      Completed Appointment
+    </div>
+    <div id="completedappointmentcontainer"></div>
+
+  </div>
+
+  <form action="/logout" class="flex justify-center mt-2">
+    <button class="p-2 rounded-xl bg-red-400 text-white hover:bg-red-600 font-bold flex justify-center ">
+      Log out
+    </button>
+  </form>
+
+</div>
+{%endblock%}
+
+
+{%block scripts%}
+<script>
+  function getrequested(){
+    fetch('/profilerequestdr', {
+    method: 'GET',
+
+  })
+    .then(response => response.json())
+    .then(data => {
+      
+      console.log(data)
+      let results = data.map(arr => {
+        
+       
+        return `
+        <div class="border w-full mb-2 "></div>
+        <div class="flex sm:flex-row flex-col justify-between mb-2 w-full">
+          <div class="flex sm:flex-row flex-col sm:gap-16">
+
+            <h1><strong>Name:</strong> ${arr[1]}</h1> 
+            <h1><strong>Ph no.</strong> ${arr[2]}</h1> 
+          </div>
+        <div class="flex sm:flex-row flex-col sm:gap-12">
+          <h1><strong>Dt.</strong> ${arr[3]}</h1> 
+          <h1><strong>Time:</strong> ${arr[4]}</h1> 
+        </div>
+        <div class="flex sm:flex-row flex-col gap-1 items-center">
+
+          <a href="/appointmentaccept/${arr[0]}" class="text-blue-500">Accept </a>
+          <img src="../static/images/redirect.png" class="h-4 text-blue-500" alt="">
+        </div>
+        
+      </div>
+        `
+      }).join('')
+      document.getElementById('appointmentcontainer').innerHTML = results
+    })
+  }
+
+
+  function getongoing(){
+    fetch('/ongoingprofilerequestdr', {
+    method: 'GET',
+
+  })
+    .then(response => response.json())
+    .then(data => {
+      
+      console.log(data)
+      let results = data.map(arr => {
+        
+       
+        return `
+        <div class="border w-full mb-2 "></div>
+        <div class="flex sm:flex-row flex-col justify-between mb-2 w-full">
+          <div class="flex sm:flex-row flex-col sm:gap-16">
+
+            <h1><strong>Name:</strong> ${arr[1]}</h1> 
+            <h1><strong>Ph no.</strong> ${arr[2]}</h1> 
+          </div>
+        <div class="flex sm:flex-row flex-col sm:gap-12">
+          <h1><strong>Dt.</strong> ${arr[3]}</h1> 
+          <h1><strong>Time:</strong> ${arr[4]}</h1> 
+        </div>
+        <div class="flex sm:flex-row flex-col gap-1 items-center">
+
+          <a href="/completeappointment/${arr[0]}" class="text-blue-500">Complete </a>
+          <img src="../static/images/redirect.png" class="h-4 text-blue-500" alt="">
+        </div>
+        
+      </div>
+        `
+      }).join('')
+      document.getElementById('ongoingappointmentcontainer').innerHTML = results
+    })
+  }
+  function getcompleted(){
+    fetch('/completeprofilerequestdr', {
+    method: 'GET',
+
+  })
+    .then(response => response.json())
+    .then(data => {
+      
+      console.log(data)
+      let results = data.map(arr => {
+        
+       
+        return `
+        <div class="border w-full mb-2 "></div>
+        <div class="flex sm:flex-row flex-col justify-between mb-2 w-full">
+          <div class="flex sm:flex-row flex-col sm:gap-16">
+
+            <h1><strong>Name:</strong> ${arr[1]}</h1> 
+            <h1><strong>Ph no.</strong> ${arr[2]}</h1> 
+          </div>
+        <div class="flex sm:flex-row flex-col sm:gap-12">
+          <h1><strong>Dt.</strong> ${arr[3]}</h1> 
+          <h1><strong>Time:</strong> ${arr[4]}</h1> 
+        </div>
+        <div class="flex sm:flex-row flex-col gap-1 items-center">
+
+          <a href="/completedappointment/${arr[0]}" class="text-blue-500">View </a>
+          <img src="../static/images/redirect.png" class="h-4 text-blue-500" alt="">
+        </div>
+        
+      </div>
+        `
+      }).join('')
+      document.getElementById('completedappointmentcontainer').innerHTML = results
+    })
+  }
+  getcompleted()
+  getrequested()
+  getongoing()
+</script>
+{%endblock%}

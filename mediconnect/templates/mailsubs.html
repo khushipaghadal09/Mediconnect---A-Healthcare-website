@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+
+{%block appointment%}
+{%if role=='user'%}
+
+<a href="/appointment" class="transition-all hover:text-gray-600">Appointment</a>
+{%endif%}
+
+{%if role=='admin'%}
+<a href="/mailsubs" class="transition-all hover:text-gray-600">Mail Subscribers</a>
+<a href="/approve" class="transition-all hover:text-gray-600">Approve Doctors</a>
+{%endif%}
+
+
+{%endblock%}
+
+
+
+
+{% block content %}
+<div id="alert" class="hidden absolute z-10 inset-0 bg-gray-600 bg-opacity-40 backdrop-blur-sm h-screen w-screen flex justify-center items-center">
+    <div class="bg-white rounded-lg ">
+        <div class="p-12 font-semibold text-xl text-black">Mail sent successfully</div>    
+    </div>
+</div>
+<div class="overflow-x-hidden min-h-screen  flex items-center justify-center bg-gray-50 p-6">
+  <form id="mail" class="w-full max-w-lg">
+    <div class="bg-white p-8 rounded-lg shadow-2xl w-full border border-gray-200 relative">
+      <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-t-lg"></div>
+      <div class="text-center mb-6">
+        <h2 class="text-3xl font-bold text-gray-800">Mail to Subscribers</h2>
+        <p class="text-gray-500 text-sm">Send important updates and news to your subscribers</p>
+      </div>
+      <div class="border-b my-6 border-gray-300"></div>
+      <div class="flex flex-col space-y-6">
+        <div>
+          <label for="subject" class="block text-gray-700 font-medium mb-2">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="Enter subject" class="text-black border border-gray-300 w-full p-3 rounded-md focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm" required>
+        </div>
+        <div>
+          <label for="body" class="block text-gray-700 font-medium mb-2">Message</label>
+          <textarea id="body" name="body" placeholder="Write your message here..." class="border border-gray-300 rounded-md p-3 h-40 w-full text-black focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm"></textarea>
+        </div>
+        <button class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-3 rounded-md font-medium text-lg transition-transform transform hover:scale-105 shadow-lg flex items-center justify-center">
+         
+          Send Mail
+        </button>
+      </div>
+    </div>
+  </form>
+  
+</div>
+{% block script %}
+<script>
+    let mail=document.getElementById('mail')
+    mail.addEventListener('submit',async function(){
+        event.preventDefault();
+        const subject = document.getElementById('subject').value;
+    const body = document.getElementById('body').value;
+    const messageDiv = document.getElementById('alert');
+    fetch('/mailsubs',{
+        method:'POST',
+        headers:{
+            'Content-Type':'application/json'
+
+        },
+        body:JSON.stringify({subject:subject,body:body})
+
+    })
+    .then(response=>response.json())
+    .then(data=>{
+        if(data.message==='success'){
+            document.getElementById('alert').classList.remove('hidden')
+        setTimeout(() => {
+            window.location.href='/home'
+        }, (2000));
+        }
+        
+    })
+    })
+</script>
+{% endblock %}
+{% endblock %}

@@ -1,0 +1,180 @@
+{%extends 'base.html'%}
+
+{%block style%}
+<style>
+    #chats {
+    scrollbar-width: thin;
+    scrollbar-color: #4ade80 #edeff3; 
+}
+
+
+</style>
+{%endblock%}
+
+{%block appointment%}
+{%if role=='user'%}
+
+<a href="/appointment" class="transition-all hover:text-gray-600">Appointment</a>
+{%endif%}
+{%endblock%}
+
+
+
+{%block logged%}
+{%if logged_in%}
+<a href="/profile" style="text-decoration: none;color: white;"><div class="signupbutton" style="padding: 10px;background-color: rgb(74, 193, 6);border-radius: 15px;">Profile</div></a>
+{%else%}
+<a href="/signupchoice" style="text-decoration: none;color: white;"><div class="signupbutton" style="padding: 10px;background-color: rgb(74, 193, 6);border-radius: 15px;">Sign up</div></a>
+{%endif%}
+{%endblock%}
+
+
+{%block content%}
+<div class="flex justify-center items-center h-screen bg-gray-100">
+    <div class="p-4 shadow-lg bg-white h-[90%] max-w-2xl w-full rounded-lg flex flex-col">
+        <div class="font-extrabold text-center text-white rounded-lg text-xl bg-green-400 p-4">MediBot</div>
+        <div id="chats" class="flex-1 overflow-y-auto p-4 space-y-4">
+            <div class="flex justify-start">
+                <div class="bg-green-100 text-black p-3 rounded-lg max-w-[70%]">
+                    Hello, how can I help you today?
+                </div>
+            </div>
+            
+        </div>
+        <div class="flex gap-2 justify-center ">
+            <input id="message" type="text" class="p-2 text-black border rounded-full w-full" placeholder="Enter message">
+            <button id="send" class="text-black bg-green-400 hover:bg-green-500 transition-all rounded-full py-2 px-3 flex justify-center items-center"><img
+                    src="../static/images/send-button.png" style="height: 20px;" ></button>
+        </div>
+    </div>
+</div>
+
+{%block script%}
+<script>
+let send=document.getElementById('send')
+let chats=document.getElementById('chats')
+let a1=0
+send.addEventListener('click',function(){
+   let message= document.getElementById('message').value
+   let message2=message.trim()
+   document.getElementById('message').value=''
+   chats.innerHTML+=`<div class="flex justify-end">
+                <div class="bg-gray-200 text-black p-3 rounded-lg max-w-[70%]">
+                ${message}
+                </div>
+            </div>`
+
+
+    chats.innerHTML+=`<div class="flex justify-start">
+                <div class="animate-pulse bg-green-100 text-black p-3 rounded-lg max-w-[70%]">
+                Typing...
+                </div>
+            </div>`
+   fetch('/medibot',{
+    method:'POST',
+    headers:{
+        'Content-Type':'application/json'
+    },
+    body:JSON.stringify({
+        input:message2
+    })
+   })
+   .then(response=>response.json())
+   .then(data=>{
+    chats.innerHTML = '';
+    data.bot_reply.forEach(msg => {
+            if(a1!==0){
+                if(msg.role==='user'){
+                chats.innerHTML+=`<div class="flex justify-end">
+                <div class="bg-gray-200 text-black p-3 rounded-lg max-w-[70%]">
+                ${msg.content}
+                </div>
+            </div>`
+            }
+            else if(msg.role==='assistant'){
+                chats.innerHTML+=` <div class="flex justify-start">
+                <div class="bg-green-100 text-black p-3 rounded-lg max-w-[70%]">
+                    ${msg.content}
+                </div>
+            </div>`
+            }
+            
+            }
+            a1+=1
+            
+        
+        
+    });chats.scrollTop = chats.scrollHeight;
+   })
+})
+window.onload = () => {
+    // Show loading indicator
+    chats.innerHTML = `<div class="flex justify-center">
+        <div class="bg-gray-200 text-black p-3 rounded-lg">
+            Loading chat history...
+        </div>
+    </div>`;
+
+    // Fetch chat history from the backend
+    fetch('/medibot', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            input: ''  // Send an empty message to fetch history
+        })
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        // Clear the loading indicator
+        chats.innerHTML = '';
+
+        // Check if bot_reply exists and is an array
+        if (Array.isArray(data.bot_reply)) {
+            // Display all messages in the chat history
+            data.bot_reply.forEach(msg => {
+                if (msg.role === 'user') {
+                    chats.innerHTML += `<div class="flex justify-end">
+                        <div class="bg-gray-200 text-black p-3 rounded-lg max-w-[70%]">
+                            ${msg.content}
+                        </div>
+                    </div>`;
+                } else if (msg.role === 'assistant') {
+                    chats.innerHTML += `<div class="flex justify-start">
+                        <div class="bg-green-100 text-black p-3 rounded-lg max-w-[70%]">
+                            ${msg.content}
+                        </div>
+                    </div>`;
+                }
+            });
+
+            // Scroll to the bottom of the chat
+            chats.scrollTop = chats.scrollHeight;
+        } else {
+            // Handle invalid response
+            chats.innerHTML += `<div class="flex justify-center">
+                <div class="bg-red-100 text-black p-3 rounded-lg">
+                    Error: Invalid chat history data.
+                </div>
+            </div>`;
+        }
+    })
+    .catch(error => {
+        // Handle errors
+        console.error('Error fetching chat history:', error);
+        chats.innerHTML = `<div class="flex justify-center">
+            <div class="bg-red-100 text-black p-3 rounded-lg">
+                Error: Unable to load chat history. Please try again later.
+            </div>
+        </div>`;
+    });
+};
+</script>
+{%endblock%}
+{%endblock%}

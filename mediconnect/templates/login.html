@@ -1,0 +1,32 @@
+{%extends 'base.html'%}
+
+{%block style%}
+<script src="https://cdn.tailwindcss.com"></script>
+{%endblock%}
+
+{%block content%}
+<div class="overflow-x-hidden ">
+<form action="/login" method="POST">
+  <div class="w-screen  bg-gray-100 p-2 flex justify-around items-center">
+    <div class="flex justify-center items-center bg-gray-200 p-8 max-w-xl w-full sm:max-w-md sm:p-12  rounded-xl bg-white shadow-lg p-12">
+      <div>
+        <div class="text-center text-4xl text-black font-bold">Login</div>
+        <div class="border my-8"></div>
+        <div class="flex flex-col mt-12 space-y-4 text-black">
+
+          
+          <input type="text" name="username" placeholder="Username" class="border w-full p-2 py-3 rounded-xl" required>
+          <input type="text"  placeholder="Password" class="border w-full p-2 py-3 rounded-xl" required>
+          <input type="text" name="password" placeholder="Confirm Password" class="border w-full p-2 py-3 rounded-xl" required>
+          <button class="bg-sky-400 hover:bg-sky-500 text-white p-2 rounded-xl font-extrabold text-xl">Login</button>
+          <div class="text-center">Don't have an account? <span><a href="/signup" class="underline text-blue-500">Sign up</a></span></div>
+        </div>
+      </div>
+    </div>
+    <div><img src="../static/images/person.png" class="h-0 sm:h-80 "   alt=""></div>
+  </div>
+</form>
+</div>
+{%endblock%}
+
+{%block scripts%}{%endblock%}

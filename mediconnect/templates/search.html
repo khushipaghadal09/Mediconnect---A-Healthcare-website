@@ -1,0 +1,130 @@
+{%extends 'base.html'%}
+
+
+{%block appointment%}
+{%if role=='user'%}
+
+<a href="/appointment" class="transition-all hover:text-gray-600">Appointment</a>
+{%endif%}
+
+{%if role=='admin'%}
+<a href="/mailsubs" class="transition-all hover:text-gray-600">Mail Subscribers</a>
+<a href="/approve" class="transition-all hover:text-gray-600">Approve Doctors</a>
+{%endif%}
+
+
+{%endblock%}
+
+
+
+
+{%block logged%}
+{%if logged_in%}
+<a href="/profile" style="text-decoration: none;color: white;"><div class="signupbutton" style="padding: 10px;background-color: rgb(74, 193, 6);border-radius: 15px;">Profile</div></a>
+{%else%}
+<a href="/signupchoice" style="text-decoration: none;color: white;"><div class="signupbutton" style="padding: 10px;background-color: rgb(74, 193, 6);border-radius: 15px;">Sign up</div></a>
+{%endif%}
+{%endblock%}
+{%block content%}
+<div class="bg-white flex justify-center items-center text-black ">
+    <div class="m-4">
+        <div class="bg-gray-100 w-full my-10 rounded-xl p-6 space-y-4">
+            <div>
+              <div class="text-black text-2xl text-center">Find Specialists near you</div>
+            <div class="text-gray-600 text-center">Search for healthcare specialist by place and category. Stay connected
+                with mediconnect</div>  
+            </div>
+            
+           
+                <div class="flex flex-wrap justify-around space-y-3">
+                    <input required type="text" id="place"  class="w-full px-4 py-2 rounded-lg" placeholder="Enter place">
+                    <select  id="specialist" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg " required>
+                        <option value="" disabled selected>Select specialist</option>
+                        <option value="Cardiologist">Cardiologist (Heart specialist)</option>
+                        <option value="Neurologist">Neurologist (Brain and nervous system specialist)</option>
+                        <option value="Dermatologist">Dermatologist (Skin specialist)</option>
+                        <option value="Dentist">Dentist (Teeth and oral health specialist)</option>
+                        <option value="Pediatrician">Pediatrician (Child specialist)</option>
+                        <option value="Orthopedics">Orthopedic Surgeon (Bones and joints specialist)</option>
+                        <option value="Gynecologist">Gynecologist/Obstetrician (Women’s health specialist)</option>
+                        <option value="Oncologist">Oncologist (Cancer specialist)</option>
+                        <option value="Ent">ENT Specialist (Ear, Nose, and Throat specialist)</option>
+                        <option value="Ophthalmologist">Ophthalmologist (Eye specialist)</option>
+                        <option value="general_physician">General Physician</option>
+                    </select>
+                    <div class="text-center ">
+                        <div id="alert" class="flex justify-center text-md font-bold text-red-500"></div>
+                    <button id="submit" class="bg-green-400 w-24 p-2 rounded-lg text-base hover:bg-green-500 ">Search</button>
+                    </div>
+                    
+                </div>
+            
+        </div>
+
+        <div id="results" class="flex flex-wrap gap-8 select-none overflow-auto max-h-[500px]">
+            
+
+        </div>
+
+    </div>
+    
+</div>
+{%endblock%}
+
+
+{%block scripts%}
+<script>
+    console.log('Great');
+    
+    let result=document.getElementById('results')
+    let submit=document.getElementById('submit')
+    submit.addEventListener('click',function(){
+        document.getElementById('alert').textContent=''
+        
+        let specialist=document.getElementById('specialist').value
+        let place=document.getElementById('place').value
+        console.log(specialist,place);
+        if(place!='' && specialist!=""){
+            result.innerHTML+=`
+        <div class="flex flex-wrap gap-4">
+                <div class="overflow-hidden text-ellipsis transition-all duration-400 ease-in-out h-52 w-full sm:w-64 bg-gray-500 p-4 rounded-lg animate-pulse  "></div>
+                <div class="overflow-hidden text-ellipsis transition-all duration-400 ease-in-out h-52 w-full sm:w-64 bg-gray-500 p-4 rounded-lg animate-pulse  "></div>
+                <div class="overflow-hidden text-ellipsis transition-all duration-400 ease-in-out h-52 w-full sm:w-64 bg-gray-500 p-4 rounded-lg animate-pulse  "></div>
+                <div class="overflow-hidden text-ellipsis transition-all duration-400 ease-in-out h-52 w-full sm:w-64 bg-gray-500 p-4 rounded-lg animate-pulse  "></div>
+                
+            </div>
+        `
+        fetch('/search',{
+            method:'POST',
+            headers:{
+                'Content-Type':'application/json'
+            },
+            body:JSON.stringify({specialist1:specialist,place1:place})
+        })
+        .then(response=>response.json())
+        .then(data=>{
+            console.log(data);
+            document.getElementById('results').innerHTML = '';
+            let results=data.map(items=>
+                `
+                 <div class="overflow-hidden text-ellipsis transition-all duration-400 ease-in-out h-52 w-full sm:w-64 bg-gray-200 p-4 rounded-lg  hover:bg-gray-300">
+        
+                <div>${items.name}</div>
+                <div>Ratings: ${items.ratings}</div>
+                <div>Address: ${items.address}</div>
+                
+                </div>
+
+               `
+            ).join('');
+            document.getElementById('results').innerHTML = results;
+        })
+    }
+    else{
+        document.getElementById('alert').textContent='Both Place & specialist should be mentioned'
+    }
+    })
+
+</script>
+{%endblock%}
+

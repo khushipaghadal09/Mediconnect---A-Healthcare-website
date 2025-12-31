@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+
+
+{%block logged%}
+{%if logged_in%}
+<a href="/profile" style="text-decoration: none;color: white;"><div class="signupbutton" style="padding: 10px;background-color: rgb(74, 193, 6);border-radius: 15px;">Profile</div></a>
+{%else%}
+<a href="/signupchoice" style="text-decoration: none;color: white;"><div class="signupbutton" style="padding: 10px;background-color: rgb(74, 193, 6);border-radius: 15px;">Sign up</div></a>
+{%endif%}
+{%endblock%}
+
+{% block content %}
+<div id="alert" class="hidden absolute inset-0 bg-gray-600 bg-opacity-40 backdrop-blur-sm h-screen w-screen flex justify-center items-center">
+    <div class="bg-white rounded-lg ">
+        <div class="p-12 font-semibold text-xl">Appointment requested successfully with  <strong>Dr.{{data[2]}}</strong></div>    
+    </div>
+</div>
+<div class="bg-gray-100 flex justify-center items-center p-4">
+<div class="bg-white w-full max-w-2xl shadow-lg rounded-lg flex flex-col gap-12 sm:flex-row items-center p-8">
+<img src={{data[9]}} class="h-36 w-36 rounded-full object-cover" alt="">
+<div class="w-full flex-1">
+    <div class="text-xl font-semibold text-gray-800" id="drname">{{data[2]}}</div>
+    <div class="text-xl font-semibold text-gray-800" id="id">{{data[0]}}</div>
+    <div class=" text-gray-700"><strong class="font-semibold">Specialist:</strong> {{data[5]}}</div>
+    <div class=" text-gray-700"><strong class="font-semibold">Contact info:</strong> {{data[4]}}</div>
+    <div class=" text-gray-700"><strong class="font-semibold">Doctor at:</strong> {{data[6]}}</div>
+
+        <div class="mt-1">Your name:</div>
+            <input type="text" class="mt-1 w-full border p-2 rounded-lg" id="name" placeholder="Your name here:" required> 
+            <div class="mt-1">Your Contact info (Phone no.):</div>
+            <input type="tel" class="mt-1 w-full border p-2 rounded-lg" id="contact" placeholder="Your contact info here:" required>
+            <div class="mt-1" >Appointment date:</div>
+            <input type="date" id="date" class="mt-1 w-full border p-2 rounded-lg"  required>
+            <div class="mt-1">Appointment time:</div>
+            <input type="time" id="time"  class="mt-1 w-full border p-2 rounded-lg"  required>
+            <div class="mt-1">Reason for appointment:</div>
+            <textarea placeholder="Write reason" id="reason"  class="mt-1 w-full border p-2 rounded-lg" required></textarea>
+            <div id="message" class="text-red-500 font-semibold"></div>
+            <button class="bg-blue-500 text-white font-semibold w-full p-2 rounded-lg mt-2" onclick="bookappointment()">Book an Appointment</button>
+    
+</div>
+</div>
+
+</div>
+
+{% block script %}
+<script>
+function bookappointment(){
+let name=document.getElementById('name').value
+let contact=document.getElementById('contact').value
+let date=document.getElementById('date').value
+let time=document.getElementById('time').value
+let reason=document.getElementById('reason').value
+let id=parseInt(document.getElementById('id').textContent)
+let drname=(document.getElementById('drname').textContent)
+
+let message=document.getElementById('message')
+        if(name!=='' && contact!=='' && date!=='' && time!=='' && reason!==''){
+        fetch('/bookappointment',{
+            method:'POST',
+            headers:{
+           'Content-Type': 'application/json'
+            },
+            body:JSON.stringify({
+                name:name,
+                contact:contact,
+                date:date,
+                time:time,
+                reason:reason,
+                drid:id,
+                drname:drname,
+            })
+        })
+        .then(response=>response.json())
+        .then(data=>{
+            if(data.message==='success'){
+                document.getElementById('alert').classList.remove('hidden')
+                setTimeout(function(){
+                    window.location.href = "/profile"; 
+                },2000)
+            }
+        })
+    }
+        else{
+        message.textContent='*Fill all the details to book an appointment'
+        }
+    }
+</script>
+{% endblock %}
+{% endblock %}

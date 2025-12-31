@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="overflow-x-hidden select-none bg-white min-h-screen flex justify-center items-center">
+    <div class="flex flex-wrap gap-8 justify-center p-6">
+        <a href="/signup" class="group">
+            <div class="bg-gray-100 rounded-2xl shadow-lg hover:shadow-xl transition p-4 w-48 sm:w-64 text-center">
+                <img src="../static/images/person.png" class="h-24 sm:h-40 object-cover mx-auto group-hover:scale-105 transition">
+                <div class="mt-4 text-lg font-semibold text-gray-700">Individual Signup</div>
+            </div>
+        </a>
+        
+        <a href="/doctorsignup" class="group">
+            <div class="bg-gray-100 rounded-2xl shadow-lg hover:shadow-xl transition p-4 w-48 sm:w-64 text-center">
+                <img src="../static/images/doctor.png" class="h-24 object-cover sm:h-40 mx-auto group-hover:scale-105 transition">
+                <div class="mt-4 text-lg font-semibold text-gray-700">Doctor Signup</div>
+            </div>
+        </a>
+        
+        <a href="/adminlogin" class="group">
+            <div class="bg-gray-100 rounded-2xl shadow-lg hover:shadow-xl transition p-4 w-48 sm:w-64 text-center">
+                <img src="../static/images/admin.png" class="h-24 sm:h-40 mx-auto group-hover:scale-105 transition">
+                <div class="mt-4 text-lg font-semibold text-gray-700">Admin</div>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}{% endblock %}

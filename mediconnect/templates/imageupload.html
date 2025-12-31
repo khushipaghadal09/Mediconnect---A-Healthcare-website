@@ -1,0 +1,71 @@
+
+{%extends 'base.html'%}
+
+{%block appointment%}
+{%if role=='user'%}
+
+<a href="/appointment" class="transition-all hover:text-gray-600">Appointment</a>
+{%endif%}
+
+{%if role=='admin'%}
+<a href="/mailsubs" class="transition-all hover:text-gray-600">Mail Subscribers</a>
+<a href="/approve" class="transition-all hover:text-gray-600">Approve Doctors</a>
+{%endif%}
+
+
+{%endblock%}
+
+{%block logged%}
+{%if logged_in%}
+<a href="/profile" style="text-decoration: none;color: white;"><div class="signupbutton" style="padding: 10px;background-color: rgb(74, 193, 6);border-radius: 15px;">Profile</div></a>
+{%else%}
+<a href="/signupchoice" style="text-decoration: none;color: white;"><div class="signupbutton" style="padding: 10px;background-color: rgb(74, 193, 6);border-radius: 15px;">Sign up</div></a>
+{%endif%}
+{%endblock%}
+
+{%block style%}
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../static/scripts/upload.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://js.puter.com/v2/"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@2.1.1/dist/tesseract.min.js"></script>
+{%endblock%}
+
+
+
+    {%block content%}
+    <div class="w-screen bg-gray-100  p-1">
+
+        <div class="flex flex-wrap w-auto m-1 sm:m-4 text-black ">
+            <div class="w-[90%] rounded-[10px] md:w-[25%] h-[540px] bg-white shadow-lg m-3">
+                <label class=" flex justify-center mt-12">
+                    <div class="p-2 border border-dashed rounded-lg border-blue-400 shadow-lg hover:bg-blue-100 flex flex-col items-center">
+                        <input id="file" name="'Enter" type="file" id="pdf" accept="image/*" onchange="change()" class="hidden">
+                        <img src="../static/images/pngegg.png" class="h-10 w-10 " alt="">
+                        <div class="text-sm">Upload image of report</div>
+                    </div>
+                </label>
+                
+                <input class="h-[70px] w-[90%] border font-extrabold  border-sky-400 m-4 rounded-[10px] hover:bg-blue-300 font-serif"
+                    type="button" value="Analyze Report" style="font-family: sans-serif;" onclick="final()">
+                <div id="img" class=" max-h-44 max-w-72 m-4 justify-self-center"></div>
+            </div>
+            <div class="w-[90%]   rounded-[10px] md:w-[65%]  bg-white shadow-lg m-3 p-4 text-base font-bold "
+                id="gentext">
+                Explaination here...
+                
+            </div>
+            <div id="texttransition" class="hidden">
+                <div class="rounded-full m-4 h-[16px] w-[95%] bg-violet-300 animate-pulse"></div>
+                <div class="rounded-full m-4 h-[16px] w-[95%] bg-violet-300 animate-pulse"></div>
+                <div class="rounded-full m-4 h-[16px] w-[95%] bg-violet-300 animate-pulse"></div>
+                <div class="rounded-full m-4 h-[16px] w-[95%] bg-violet-300 animate-pulse"></div>
+                <div class="rounded-full m-4 h-[16px] w-[95%] bg-violet-300 animate-pulse"></div>
+                <div class="rounded-full m-4 h-[16px] w-[50%] bg-violet-300  animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+    {%endblock%}
+    

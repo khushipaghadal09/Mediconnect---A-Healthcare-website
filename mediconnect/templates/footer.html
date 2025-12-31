@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mediconnect Footer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: wheat;
+        }
+
+        .footer {
+            background-color: #022c43;
+            color: white;
+            padding: 2rem 1rem;
+        }
+
+        .footer .section {
+            display: flex;
+            flex-wrap:wrap;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .footer .col h3, 
+        .footer .col h4 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: aqua;
+        }
+
+        .footer .col p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .footer .col p:hover {
+            color:aqua;
+        }
+
+        .footer .col img {
+            width: 150px;
+            margin-bottom: 1rem;
+        }
+
+        .footer .socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer .socials i {
+            font-size: 1.5rem;
+            color: cadetblue;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .footer .socials i:hover {
+            color:whitesmoke;
+        }
+
+        .footer_bar {
+            background-color:gray;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer_bar p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <footer class="bg-[#022c43] text-white py-8">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
+            
+            <!-- Mediconnect Brand -->
+            <div>
+                <h4 class="text-xl font-bold text-aqua mb-4">Mediconnect</h4>
+                <p class="text-sm md:text-base">"Stay connected with Mediconnect, your trusted partner in healthcare."</p>
+            </div>
+    
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-xl font-bold text-aqua mb-4">Quick Links</h4>
+                <p><a href="/home" class="block hover:text-gray-400">Home</a></p>
+                <p><a href="/blog" class="block hover:text-gray-400">Blog</a></p>
+                <p><a href="/termsandconditions" class="block hover:text-gray-400">Terms & Conditions</a></p>
+                <p><a href="/appointment" class="block hover:text-gray-400">Appointment</a></p>
+            </div>
+    
+            <!-- Services -->
+            <div>
+                <h4 class="text-xl font-bold text-aqua mb-4">Services</h4>
+                <p class="hover:text-gray-400 cursor-pointer">Search Hospitals</p>
+                <p class="hover:text-gray-400 cursor-pointer">Appointments</p>
+                <p class="hover:text-gray-400 cursor-pointer">Suppliers</p>
+            </div>
+    
+            <!-- Contact -->
+            <div>
+                <h4 class="text-xl font-bold text-aqua mb-4">Contact Us</h4>
+                <p class="flex justify-center md:justify-start items-center gap-2">
+                    <i class="fas fa-envelope text-cadetblue"></i> mediconnect@healthcare.com
+                </p>
+                <p class="flex justify-center md:justify-start items-center gap-2">
+                    <i class="fas fa-phone text-cadetblue"></i> +91 123 456 7890
+                </p>
+                <div class="flex justify-center md:justify-start space-x-4 mt-4">
+                    <i class="fab fa-facebook text-xl cursor-pointer hover:text-gray-400"></i>
+                    <i class="fab fa-twitter text-xl cursor-pointer hover:text-gray-400"></i>
+                    <i class="fab fa-instagram text-xl cursor-pointer hover:text-gray-400"></i>
+                    <i class="fab fa-linkedin text-xl cursor-pointer hover:text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Footer Bar -->
+        <div class="bg-gray-700 text-center text-white text-sm py-4 mt-6">
+            &copy; 2025 Mediconnect. All rights reserved.
+        </div>
+    </footer>
+    
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+{%extends 'base.html'%}
+
+{%block appointment%}
+{%if role=='user'%}
+
+<a href="/appointment" class="transition-all hover:text-gray-600">Appointment</a>
+{%endif%}
+
+{%if role=='admin'%}
+<a href="/mailsubs" class="transition-all hover:text-gray-600">Mail Subscribers</a>
+<a href="/approve" class="transition-all hover:text-gray-600">Approve Doctors</a>
+{%endif%}
+
+
+{%endblock%}
+
+{%block content%}
+<div class="bg-black text-white flex justify-center items-center min-h-screen">
+    <div class="w-full overflow-x-auto p-4">
+        <table class="w-full bg-gray-900 text-white border-collapse">
+            <thead class="bg-gray-800">
+                <tr>
+                    <th class="p-3 text-white text-left">ID</th>
+                    <th class="p-3  text-left">Username</th>
+                    <th class="p-3  text-left">Fullname</th>
+                    <th class="p-3  text-left">Email</th>
+                    <th class="p-3  text-left">Phone no.</th>
+                    <th class="p-3  text-left">Specialist</th>
+                    <th class="p-3  text-left">Hospital name</th>
+                    <th class="p-3  text-left">Hosp. Address</th>
+                    <th class="p-3  text-left">License Number</th>
+                    <th class="p-3  text-left">Photo</th>
+                    <th class="p-3  text-left">Experience</th>
+                    <th class="p-3  text-left">Approve</th>
+                </tr>
+
+            </thead>
+            <tbody id="data">
+              
+                
+                
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+{%block script%}
+<script>
+    fetch('/getapproval',{
+        method:'GET',
+        headers:{
+            'Content-Type':'application/json'
+        },
+    })
+    .then(response=>response.json())
+    .then(data=>{
+        console.log(data)
+        let result=data.map(arr=>{
+            return `
+            <tr class="hover:bg-gray-600 bg-gray-700 border-b border-gray-600">
+                    <td class="p-3 border-r-2 border-gray-900 ">${arr[0]}</td>
+                    <td class="p-3 border-r-2 border-gray-900 truncate max-w-[200px]">${arr[1]}</td>
+                    <td class="p-3 border-r-2 border-gray-900 truncate max-w-[200px]">${arr[2]}</td>
+                    <td class="p-3 border-r-2 border-gray-900 truncate max-w-[200px]">${arr[3]}</td>
+                    <td class="p-3 border-r-2 border-gray-900 truncate max-w-[200px]">${arr[4]}</td>
+                    <td class="p-3 border-r-2 border-gray-900 truncate max-w-[200px]">${arr[5]}</td>
+                    <td class="p-3 border-r-2 border-gray-900 truncate max-w-[200px]">${arr[6]}</td>
+                    <td class="p-3 border-r-2 border-gray-900 truncate max-w-[200px]">${arr[7]}</td>
+                    <td class="p-3 border-r-2 border-gray-900 truncate max-w-[200px]">${arr[8]}</td>
+                    <td class="p-3 border-r-2 border-gray-900 truncate max-w-[200px]"><img src="${arr[9]}" alt="" class="h-10 w-10 object-cover rounded-full"></td>
+                    
+                    <td class="p-3 border-r-2 border-gray-900">${arr[11]}</td>
+                   
+                    <td class="p-3"><a href="/approvedoctor/${arr[0]}" class="text-sky-400">Approve</a></td>
+                </tr>
+            `
+
+        }).join('')
+        document.getElementById('data').innerHTML=result
+    })
+</script>
+{%endblock%}
+{%endblock%}

@@ -1,0 +1,237 @@
+{%extends 'base.html'%}
+
+{%block appointment%}
+{%if role=='user'%}
+
+<a href="/appointment" class="transition-all hover:text-gray-600">Appointment</a>
+{%endif%}
+
+{%if role=='admin'%}
+<a href="/mailsubs" class="transition-all hover:text-gray-600">Mail Subscribers</a>
+<a href="/approve" class="transition-all hover:text-gray-600">Approve Doctors</a>
+{%endif%}
+
+
+{%endblock%}
+
+
+{%block logout%}
+{%if role=='admin'%}
+<div onclick="logout()" class="bg-red-500 rounded-xl hover:bg-red-600 select-none px-4 text-[20px] font-extrabold py-1   flex justify-center items-center">Logout</div>
+{%endif%}
+{%endblock%}
+
+
+{%block logged%}
+{%if logged_in%}
+<a href="/profile" style="text-decoration: none;color: white;"><img src="{{photourl}}" class="rounded-full object-cover h-16 w-16" alt=""></a>
+{%else%}
+<a href="/signupchoice" style="text-decoration: none;color: white;"><div class="signupbutton" style="padding: 10px;background-color: rgb(74, 193, 6);border-radius: 15px;">Sign up</div></a>
+{%endif%}
+{%endblock%}
+{% block content %}
+<!-- Alert Modal -->
+<div id="alert" class="inset-0 hidden absolute h-screen flex justify-center items-start">
+  <div>
+    <div id="alertcontent" class="bg-white shadow-lg transition-all ease-in-out animate-ease-out rounded-lg p-4 mt-9 text-xl text-black">
+      <!-- Alert content goes here -->
+    </div>
+  </div>
+</div>
+
+<a href="/medibot">
+  <div class="select-none z-50 hover:bg-green-500 bg-green-400 p-2 rounded-full fixed right-8 bottom-12 h-16 w-16 text-2xl sm:h-20 sm:w-20 flex justify-center items-center sm:text-3xl">🗨️</div>
+</a>
+
+<!-- Hero Section -->
+<div class="flex flex-wrap  text-black justify-center items-center py-12 px-4 sm:px-8 sm:pl-32">
+  <div class="w-full sm:w-1/2 text-center sm:text-left">
+    <div class="font-extralight text-4xl sm:text-5xl">Get Quick</div>
+    <div class="text-5xl sm:text-6xl font-bold font-serif mt-2">Medical Services</div>
+    <p class="font-thin text-lg mt-4">
+      Medi-connect is a new innovation that helps patients and doctors alike to get their tasks done simply and effectively. Here, management is easier and more efficient.
+    </p>
+    <div class="mt-6">
+      <a href="/appointment" class="inline-block border-2 border-violet-700 rounded-lg p-4 w-48 text-center hover:border-0 hover:bg-violet-700 hover:text-white active:scale-95 transition-all">
+        Book Appointment
+      </a>
+    </div>
+  </div>
+  <div class="w-full sm:w-1/2 relative mt-8 sm:mt-0">
+    <div class="rounded-full bg-violet-500 h-64 w-64 sm:h-80 sm:w-80 mx-auto sm:mx-0 sm:ml-32 sm:mt-12 sm:mt-18 relative">
+      <img src="../static/images/doctor3.png" alt="Doctor image" class="absolute -top-8 sm:-top-12 left-1/2 transform -translate-x-1/2 w-64 sm:w-80">
+    </div>
+    <div class="absolute top-16 sm:top-24 left-8 sm:left-16 p-4 rounded-lg shadow-lg bg-white hover:shadow-xl transition-all">
+      15+<br>Active Clients
+    </div>
+    <div class="absolute top-48 sm:top-64 right-8 sm:right-44 p-4 rounded-lg shadow-lg bg-white hover:shadow-xl transition-all w-48">
+      <ul class="list-disc list-inside">
+        <li>Expert Doctors</li>
+        <li>Get Your Report Explained By AI</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="border mx-4"></div>
+
+<!-- MediBot Section -->
+<div class="w-full bg-white rounded-lg">
+  <section class="bg-gray-100 py-12 md:py-16 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-8 md:gap-16">
+      <div class="flex justify-center">
+        <img src="../static/images/chatbot.png" alt="MediBot Chatbot" class="w-full max-w-md rounded-lg">
+      </div>
+      <div class="text-center md:text-left">
+        <span class="text-lg text-blue-600 font-semibold">MEDIBOT - AI MEDICAL ASSISTANT</span>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">Helping Users & Doctors Instantly <br><span class="text-blue-500">with AI</span></h1>
+        <p class="text-gray-700 mt-4 text-lg">
+          MediBot assists users in finding medical advice and preventive care tips.<br>
+          Helps doctors manage and update patient health records securely.<br>
+          Guides users in identifying possible conditions based on symptoms.<br>
+          Provides first-aid instructions and emergency contact details.
+        </p>
+        <a href="/medibot" class="mt-6 inline-block bg-blue-500 text-white px-6 py-3 rounded-full text-lg font-semibold hover:bg-blue-600 transition">Get Assistance</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Divider -->
+<div class="border mx-4"></div>
+
+<!-- Hospital Search Section -->
+<div class="w-full bg-white rounded-lg">
+  <section class="bg-gray-100 py-12 md:py-16 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-8 md:gap-16">
+      <div class="text-center md:text-left">
+        <span class="text-lg text-green-600 font-semibold">SEARCH NEARBY HOSPITALS</span>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">Find the Best <span class="text-green-500">Hospitals & Clinics</span> Near You</h1>
+        <p class="text-gray-700 mt-4 text-lg leading-relaxed">
+          Enter your city or location to find nearby hospitals and clinics.
+<br>
+Select a specialty to view hospital names, addresses, ratings, and available specialists.        </p>
+        <a href="/search" class="mt-6 inline-block bg-green-500 text-white px-6 py-3 rounded-full text-lg font-semibold hover:bg-green-600 transition">Search Now</a>
+      </div>
+      <div class="relative flex justify-center">
+        <img src="../static/images/map.jpg" alt="Search Hospitals" class="w-full max-w-md rounded-lg">
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="border mx-4 my-8"></div>
+
+<div class="w-full bg-white rounded-lg">
+  <section class="bg-gray-100 py-12 md:py-16 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-8 md:gap-16">
+      
+      <!-- Image Section (Left Side) -->
+      <div class="relative flex justify-center">
+        <img src="../static/images/analyze.jpg" alt="Medical Report Analysis" class="w-full max-w-md rounded-lg">
+      </div>
+
+      <!-- Text Content (Right Side) -->
+      <div class="text-center md:text-left">
+        <span class="text-lg text-blue-600 font-semibold">MEDICAL REPORT ANALYSIS</span>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">
+          Get <span class="text-blue-500">Easy-to-Understand</span> Health Insights
+        </h1>
+        <p class="text-gray-700 mt-4 text-lg leading-relaxed">
+          Upload your medical report, and our AI will analyze it to provide a simple, understandable summary.<br>
+          Identify possible conditions based on your report and receive a detailed explanation in layman's terms.<br>
+          Get personalized diet recommendations based on your health report to improve your well-being.<br>
+          Ensure better communication with doctors by understanding your health conditions clearly.
+        </p>
+        <a href="/analyze" class="mt-6 inline-block bg-blue-500 text-white px-6 py-3 rounded-full text-lg font-semibold hover:bg-blue-600 transition">
+          Upload Report
+        </a>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+
+
+
+<!-- Divider -->
+<div class="border mx-4 my-8"></div>
+
+<div class="max-w-xl mb-8 mx-auto bg-white shadow-lg rounded-2xl p-6 md:p-8 text-center border border-gray-200">
+  <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Stay Updated with MediConnect</h2>
+  <p class="text-gray-600 mt-2 text-lg">Subscribe to get the latest medical updates & insights directly in your inbox.</p>
+  <div class="mt-6 flex flex-col sm:flex-row items-center gap-4">
+    <input type="email" id="input" placeholder="Enter your email" class="flex-1 w-full sm:w-auto py-2.5 px-4 text-gray-700 outline-none bg-transparent border border-gray-300 rounded-lg shadow-sm">
+    <button id="subscribe" class="w-full sm:w-auto bg-blue-600 text-white px-6 py-3 font-semibold rounded-lg shadow-md hover:bg-blue-700 transition">Subscribe</button>
+  </div>
+  <p class="text-sm text-gray-500 mt-4">We respect your privacy. You can unsubscribe anytime.</p>
+</div>
+
+{% endblock %}
+
+{%block scripts%}
+<script>
+  function logout(){
+    fetch('/adminlogout',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json'
+      }
+    })
+    .then(response=>response.json())
+    .then(data=>{
+      if(data.message==='success'){
+        location.reload()
+      }
+    })
+  }
+   let subscribe=document.getElementById('subscribe')
+   let unsubscribe=document.getElementById('unsubscribe')
+   subscribe.addEventListener('click',function(){
+    let input=document.getElementById('input').value
+
+    fetch('/subscribe',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        email:input
+      })
+    })
+    .then(response=>response.json())
+    .then(data=>{
+      if(data.message==='success'){
+        document.getElementById('input').value=''
+        document.getElementById('alertcontent').textContent='Subscribed Successfully!'
+        document.getElementById('alert').classList.remove('hidden')
+        setTimeout(function(){
+          document.getElementById('alert').classList.add('hidden')
+        },2000)
+        
+      }
+    })
+   })
+   unsubscribe.addEventListener('click',function(){
+    let input=document.getElementById('input').value
+    fetch('/unsubscribe',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        email:input
+      })
+    })
+    .then(response=>response.json())
+    .then(data=>{
+      if(data.message==='success'){
+        document.getElementById('input').value=''
+        document.getElementById('alertcontent').textContent='Unsubscribed Successfully!'
+        document.getElementById('alert').classList.remove('hidden')
+        setTimeout(function(){
+          document.getElementById('alert').classList.add('hidden')
+        },2000)
+        
+      }
+    })
+   })
+</script>
+{%endblock%}
+

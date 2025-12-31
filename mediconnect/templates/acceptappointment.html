@@ -1,0 +1,132 @@
+{%extends 'base.html'%}
+
+{%block content%}
+<div id="alert" class="hidden absolute inset-0 bg-gray-600 bg-opacity-40 backdrop-blur-sm h-screen w-screen flex justify-center items-center">
+    <div class="bg-white rounded-lg ">
+        <div class="p-12 font-semibold text-xl">Appointment accepted successfully with  <strong>{{data[1]}}</strong></div>    
+    </div>
+</div>
+<div id="alert2" class="hidden absolute inset-0 bg-gray-600 bg-opacity-40 backdrop-blur-sm h-screen w-screen flex justify-center items-center">
+  <div class="bg-white rounded-lg ">
+      <div class="p-12 font-semibold text-xl">Appointment Rejected successfully with  <strong>{{data[1]}}</strong></div>    
+  </div>
+</div>
+<div class="max-w-2xl mx-auto text-black px-2 my-3 select-none">
+    <div class="bg-white p-4 rounded-xl space-y-1">
+      <div class="flex items-center  gap-2">
+        <strong class="text-[18px]" >
+             Appointment ID:
+        </strong>
+        <p id="id">{{data[0]}}</p>
+      </div>
+      <div>
+        <strong class="text-[18px]">
+            Patient Name:
+        </strong>{{data[1]}}
+      </div>
+      <div>
+        <strong class="text-[18px]">
+            Contact info:
+        </strong>{{data[2]}}
+      </div>
+      <div>
+        <strong class="text-[18px]">
+            Date:
+        </strong>{{data[3]}}
+      </div>
+      <div>
+        <strong class="text-[18px]">
+            Time:
+        </strong>{{data[4]}}
+      </div>
+      <div>
+        <strong class="text-[18px]">
+            Reason:
+        </strong>{{data[5]}}
+      </div>
+      <div>
+        <div class="border my-2"></div>
+        <div class="text-xl font-extrabold">Previous appointments with these patient</div>
+        <div id="previousappointments">
+          
+        
+        </div>
+
+        </div>
+        <div class="flex gap-3">
+
+          <div onclick="reject()" class="rounded-xl w-full bg-red-400 p-1 font-extrabold text-[20px] text-center mt-4 hover:bg-red-500">Reject</div>
+          <div onclick="accept()" class="rounded-xl w-full bg-green-400 p-1 font-extrabold text-[20px] text-center mt-4 hover:bg-green-500">Accept</div>
+        </div>
+      </div>
+    </div>
+  
+
+  </div>
+  {%block script%}
+  <script>
+    let id=parseInt(document.getElementById('id').textContent)
+    fetch('/previousappointment',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json'
+      },
+      body:JSON.stringify({
+        id:id
+      })
+    })
+    .then(response=>response.json())
+    .then(data=>{
+      if(data.message=='failed'){
+      document.getElementById('previousappointments').innerHTML=`<div class="border my-2"></div>
+        <div class='text-gray-400 font-extrabold'>No previous history with these patient found!</div>
+        </div>`
+      }
+      else{
+        let result=data.data2.map(arr => {
+        return `<div class="border my-2"></div>
+        <div ><strong>Patient Name:</strong>${arr[0]}</div>
+        <div ><strong>Contact:</strong>${arr[1]}</div>
+        <div ><strong>Date:</strong>${arr[2]}</div>
+        <div ><strong>Time:</strong>${arr[3]}</div>
+        <div ><strong>Reason:</strong>${arr[4]}</div>
+        `
+          
+      }).join('');
+      document.getElementById('previousappointments').innerHTML=result
+      }
+      
+    })
+
+        function accept(){
+            let id=parseInt(document.getElementById('id').textContent)
+            fetch(`/accept/${id}`,{
+                method: 'GET',
+            })
+            .then(response=>response.json())
+            .then(data=>{
+                if(data.message=='accepted'){
+                    document.getElementById('alert').classList.remove('hidden')
+                    setTimeout(function(){
+                        window.location.href = "/profile"; 
+                    },3000)            }
+            })
+        }
+        function reject(){
+            let id=parseInt(document.getElementById('id').textContent)
+            fetch(`/reject/${id}`,{
+                method: 'GET',
+            })
+            .then(response=>response.json())
+            .then(data=>{
+                if(data.message=='rejected'){
+                    document.getElementById('alert2').classList.remove('hidden')
+                    setTimeout(function(){
+                        window.location.href = "/profile"; 
+                    },3000)            }
+            })
+        }
+  </script>
+  {%endblock%}
+
+{%endblock%}

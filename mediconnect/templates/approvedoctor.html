@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block appointment %}
+    {% if role == 'user' %}
+        <a href="/appointment" class="transition-all hover:text-gray-600 font-medium">Appointment</a>
+    {% endif %}
+    {% if role == 'admin' %}
+        <a href="/mailsubs" class="transition-all hover:text-gray-600 font-medium">Mail Subscribers</a>
+        <a href="/approve" class="transition-all hover:text-gray-600 font-medium">Approve Doctors</a>
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<div id="alert" class="hidden fixed inset-0 bg-gray-600 bg-opacity-40 backdrop-blur-sm flex justify-center items-center">
+    <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+        <p class="text-xl font-semibold"></p>
+    </div>
+</div>
+
+<div class="max-w-2xl mx-auto text-gray-900 px-4 my-6 select-none">
+    <div class="bg-white shadow-lg p-6 rounded-xl space-y-4">
+        <div class="flex items-center gap-4 border-b pb-4">
+            <img src="{{ data[9] }}" class="h-24 w-24 object-cover rounded-full shadow-md" alt="Doctor Image">
+            <div>
+                <h2 class="text-2xl font-semibold">Dr. {{ data[2] }}</h2>
+                <p class="text-gray-600 text-sm">Specialist in {{ data[5] }}</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <p><strong class="text-gray-700">Approval ID:</strong> <p id="id">{{ data[0] }}</p></p>
+            <p><strong class="text-gray-700">Username:</strong> {{ data[1] }}</p>
+            <p><strong class="text-gray-700">Email:</strong> {{ data[3] }}</p>
+            <p><strong class="text-gray-700">Contact Info:</strong> {{ data[4] }}</p>
+            <p><strong class="text-gray-700">Hospital Name:</strong> {{ data[6] }}</p>
+            <p><strong class="text-gray-700">Hospital Address:</strong> {{ data[7] }}</p>
+            <p><strong class="text-gray-700">License No.:</strong> {{ data[8] }}</p>
+            <p><strong class="text-gray-700">Experience:</strong> {{ data[11] }} years</p>
+        </div>
+
+        <div class="flex gap-4 mt-6">
+            <button onclick="func('reject')" class="w-full bg-red-500 text-white text-lg font-semibold py-2 rounded-lg hover:bg-red-600 transition">Reject</button>
+            <button onclick="func('accept')" class="w-full bg-green-500 text-white text-lg font-semibold py-2 rounded-lg hover:bg-green-600 transition">Accept</button>
+        </div>
+    </div>
+</div>
+
+{%block script%}
+<script>
+    function func(a){
+        let id=parseInt(document.getElementById('id').textContent)
+        fetch('/doctorapprovement',{
+            method:'POST',
+            headers:{
+                'Content-Type':'application/json'
+            },
+            body:JSON.stringify({message:a,id:id})
+        })
+        .then(response=>response.json())
+        .then(data=>{
+            document.getElementById('alert').classList.remove('hidden')
+            document.getElementById('alert').textContent=data.message
+                setTimeout(function(){
+                        window.location.href='/approve'
+                    },2000) 
+        })
+    }
+</script>
+{% endblock %}
+{% endblock %}
